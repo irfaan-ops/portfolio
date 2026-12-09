@@ -2,9 +2,17 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portfolio",
   "compatibility_date": "2026-10-01",
-  // Static site only: everything in ./public is served as-is.
+  // A small Worker script guards the private tracker; everything else is static.
+  "main": "src/worker.js",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only these paths go through src/worker.js. All other files in ./public are served as-is.
+    "run_worker_first": ["/tracker", "/tracker/*", "/api/tracker/*"]
+  },
+  // Storage for the tracker's daily editions. Wrangler creates the namespace on first deploy.
+  "kv_namespaces": [{ "binding": "TRACKER_KV" }],
+  // Keep TEAM_DOMAIN, POLICY_AUD and TRACKER_EMAIL that are set in the Cloudflare dashboard.
+  "keep_vars": true
 }

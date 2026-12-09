@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" class="tracker-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Hospitality Desk · Private</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tracker/tracker.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="crest" href="/" aria-label="MI, home">
+        <svg class="logo" viewBox="0 0 106 100" aria-hidden="true">
+          <path class="logo-m" d="M14 86V16h15l12 36 12-36h15v70H58V44L46 76H36L24 44v42z"/>
+          <g transform="translate(82 84) rotate(15)"><g class="logo-hand"><path d="M-1.4 11 L-1.4 0 L0 -72 L1.4 0 L1.4 11 Z"/><path d="M0 -61 L4.2 -50 L0 -39 L-4.2 -50 Z"/><circle cy="13" r="2.6"/><circle r="4.4"/><circle class="logo-pin" r="1.6"/></g></g>
+        </svg>
+      </a>
+      <p class="tk-private"><span class="tk-lock" aria-hidden="true"></span>Private desk</p>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+        <span class="theme-toggle-label theme-light">Light</span>
+        <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-dot"></span></span>
+        <span class="theme-toggle-label theme-dark">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="tk" id="top">
+    <section class="tk-hero">
+      <div class="tk-hero-text">
+        <p class="eyebrow">Daily edition</p>
+        <h1 class="tk-title">GCC &amp; Asia<br>Hospitality</h1>
+        <p class="tk-dateline" id="tk-dateline">Loading the latest edition…</p>
+      </div>
+      <nav class="tk-editions" aria-label="Editions">
+        <button class="tk-step" type="button" id="tk-prev" aria-label="Earlier edition">&larr;</button>
+        <label class="tk-select">
+          <span class="visually-hidden">Choose an edition</span>
+          <select id="tk-edition"></select>
+        </label>
+        <button class="tk-step" type="button" id="tk-next" aria-label="Later edition">&rarr;</button>
+      </nav>
+    </section>
+
+    <div class="tk-notice" id="tk-notice" role="status" hidden></div>
+
+    <div class="tally tk-tally" id="tk-tally" aria-label="This edition at a glance"></div>
+
+    <section class="tk-brief" id="tk-brief" aria-labelledby="tk-brief-h" hidden>
+      <p class="section-num">The briefing</p>
+      <h2 id="tk-brief-h" class="visually-hidden">The briefing</h2>
+      <ol id="tk-summary"></ol>
+    </section>
+
+    <div class="tk-layout">
+      <section class="tk-feed" aria-labelledby="tk-feed-h">
+        <div class="tk-feed-head">
+          <h2 id="tk-feed-h">The wire</h2>
+          <p class="tk-count" id="tk-count" aria-live="polite"></p>
+        </div>
+
+        <form class="tk-filters" id="tk-filters" role="search" onsubmit="return false">
+          <div class="tk-seg" role="group" aria-label="Region" id="tk-region">
+            <button type="button" data-region="" aria-pressed="true">All</button>
+            <button type="button" data-region="GCC" aria-pressed="false">GCC</button>
+            <button type="button" data-region="Asia" aria-pressed="false">Asia</button>
+          </div>
+          <div class="tk-chips" role="group" aria-label="Category" id="tk-cats"></div>
+          <div class="tk-row">
+            <label class="tk-field">
+              <span>Market</span>
+              <select id="tk-country"><option value="">All markets</option></select>
+            </label>
+            <label class="tk-field tk-search">
+              <span>Search</span>
+              <input type="search" id="tk-q" placeholder="Brand, owner, city…" autocomplete="off">
+            </label>
+          </div>
+        </form>
+
+        <ol class="tk-list" id="tk-list"></ol>
+        <p class="tk-empty" id="tk-empty" hidden>Nothing matches these filters.</p>
+      </section>
+
+      <aside class="tk-aside">
+        <section class="tk-panel">
+          <h3>By market</h3>
+          <ul class="tk-bars" id="tk-markets"></ul>
+        </section>
+        <section class="tk-panel">
+          <h3>Coming up</h3>
+          <ul class="tk-upcoming" id="tk-upcoming"></ul>
+        </section>
+        <section class="tk-panel" id="tk-watch-panel" hidden>
+          <h3>On the watchlist</h3>
+          <ul class="tk-watch" id="tk-watch"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>Private · not indexed</span>
+    <span id="tk-footer-stamp"></span>
+  </footer>
+
+  <script src="/tracker/tracker.js" defer></script>
+</body>
+</html>
